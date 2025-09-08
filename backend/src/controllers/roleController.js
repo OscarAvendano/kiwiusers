@@ -11,4 +11,26 @@ const list = async (_req, res) => {
   res.json(roles);
 };
 
-module.exports = { create, list };
+async function remove(req, res) {
+  try {
+    const result = await roleService.deleteRole(parseInt(req.params.id));
+    res.json(result);
+  } catch (err) {
+    res.status(404).json({ error: err.message });
+  }
+}
+
+async function update(req, res) {
+  try {
+    const updated = await roleService.updateRole(
+      parseInt(req.params.id),
+      req.body
+    );
+    res.json(updated);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+}
+
+
+module.exports = { create, list, remove, update };
