@@ -14,4 +14,26 @@ const list = async (_req, res) => {
   res.json(teams);
 };
 
-module.exports = { create, list };
+async function update(req, res) {
+  try {
+    const team = await teamService.updateTeam(req.params.id, req.body);
+    if (!team) return res.status(404).json({ error: "Team not found" });
+    res.json(team);
+  } catch (err) {
+    console.error("Error updating team:", err);
+    res.status(500).json({ error: "Could not update team" });
+  }
+}
+
+async function remove(req, res) {
+  try {
+    const result = await teamService.deleteTeam(req.params.id);
+    if (!result) return res.status(404).json({ error: "Team not found" });
+    res.json({ message: "Team deleted" });
+  } catch (err) {
+    console.error("Error deleting team:", err);
+    res.status(500).json({ error: "Could not delete team" });
+  }
+}
+
+module.exports = { create, list, update, remove };
